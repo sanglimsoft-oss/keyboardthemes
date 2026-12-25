@@ -11,6 +11,7 @@ final class KeyboardViewController: UIInputViewController {
   private var password = false
   private var deleteTimer: Timer?
   private var cursorSteps = 0
+  private var cursorMoved = false
 
   private let background = UIImageView()
   private let strip = UIScrollView()
@@ -170,21 +171,28 @@ final class KeyboardViewController: UIInputViewController {
       default:
         button.addTarget(self, action: #selector(tapped(_:)), for: .touchUpInside)
         if button.key.type == .space {
-          // Once the drag is recognized the touch is cancelled, so no space is typed.
-          button.addGestureRecognizer(UIPanGestureRecognizer(target: self, action: #selector(dragCursor(_:))))
+          // The pan also begins on a small slip in any direction, so it must not cancel the
+          // touch: the space is dropped only if the cursor really moved.
+          let pan = UIPanGestureRecognizer(target: self, action: #selector(dragCursor(_:)))
+          pan.cancelsTouchesInView = false
+          button.addGestureRecognizer(pan)
+          button.addTarget(self, action: #selector(startSpace), for: .touchDown)
         }
       }
     }
   }
 
+  @objc private func startSpace() {
+    cursorSteps = 0
+    cursorMoved = false
+  }
+
   @objc private func dragCursor(_ pan: UIPanGestureRecognizer) {
-    if pan.state == .began {
-      composer.reset()
-      cursorSteps = 0
-    }
     guard pan.state == .began || pan.state == .changed else { return }
     let total = CursorStep.count(Double(pan.translation(in: view).x))
     if total != cursorSteps {
+      composer.reset()
+      cursorMoved = true
       textDocumentProxy.adjustTextPosition(byCharacterOffset: total - cursorSteps)
       cursorSteps = total
     }
@@ -222,6 +230,8 @@ final class KeyboardViewController: UIInputViewController {
 
   @objc private func tapped(_ button: KeyButton) {
     let key = button.key
+    // A space bar that moved the cursor types nothing.
+    if key.type == .space && cursorMoved { return }
     switch key.type {
     case .text:
       let text = keys.shift.shifted ? key.shifted : key.label
