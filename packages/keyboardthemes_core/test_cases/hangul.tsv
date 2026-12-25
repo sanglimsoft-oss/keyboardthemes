@@ -1,0 +1,37 @@
+# name	keys (⌫ delete, ␣ space)	text	open syllable
+empty_consonant	ㄱ	ㄱ	ㄱ
+syllable	ㄱㅏ	가	가
+final	ㄱㅏㄴ	간	간
+hangul	ㅎㅏㄴㄱㅡㄹ	한글	글
+compound_vowel	ㄱㅗㅏ	과	과
+compound_vowel_ui	ㅇㅡㅣ	의	의
+vowel_only	ㅏ	ㅏ	ㅏ
+vowel_only_compound	ㅗㅏ	ㅘ	ㅘ
+vowels_no_pair	ㅏㅗ	ㅏㅗ	ㅗ
+consonants_no_vowel	ㅋㅋㅋ	ㅋㅋㅋ	ㅋ
+vowel_then_consonant	ㅠㄱ	ㅠㄱ	ㄱ
+compound_final_gs	ㄱㅏㅂㅅ	값	값
+compound_final_lg	ㄷㅏㄹㄱ	닭	닭
+compound_final_nh	ㅁㅏㄴㅎ	많	많
+liaison_single	ㄱㅏㄴㅏ	가나	나
+liaison_compound	ㄱㅏㅂㅅㅏ	갑사	사
+liaison_lg	ㄷㅏㄹㄱㅇㅣ	닭이	이
+liaison_lg_vowel	ㄷㅏㄹㄱㅣ	달기	기
+liaison_double	ㅇㅣㅆㅓ	이써	써
+double_final	ㅇㅣㅆ	있	있
+not_a_final	ㄱㅏㄸ	가ㄸ	ㄸ
+new_initial_after_final	ㄱㅏㄴㄷ	간ㄷ	ㄷ
+double_initial	ㅃㅏㄹㄹㅣ	빨리	리
+yae	ㅇㅒ	얘	얘
+bs_compound_final	ㄱㅏㅂㅅ⌫	갑	갑
+bs_final	ㄱㅏㄴ⌫	가	가
+bs_compound_vowel	ㄱㅗㅏ⌫	고	고
+bs_vowel	ㄱㅏ⌫	ㄱ	ㄱ
+bs_initial	ㄱ⌫		
+bs_all	ㄷㅏㄹㄱ⌫⌫⌫⌫		
+bs_then_type	ㄱㅏㄴ⌫ㅇ	강	강
+bs_committed	ㄱㅏㄴㅏ⌫⌫⌫		
+bs_after_liaison	ㄱㅏㅂㅅㅏ⌫⌫	갑	
+bs_empty	⌫		
+space	ㄱㅏ␣ㄴㅏ	가 나	나
+space_breaks_final	ㄱㅏ␣ㄴ	가 ㄴ	ㄴ
