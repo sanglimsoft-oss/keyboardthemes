@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+import 'app.dart';
+import 'data/config_controller.dart';
+import 'data/platform.dart';
+import 'data/store.dart';
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  const platform = ChannelPlatform();
+  final directory = await platform.sharedDirectory();
+  final store = directory == null ? MemoryStore() : FileStore(directory);
+  final config = await store.load();
+  runApp(
+    ProviderScope(
+      overrides: [
+        platformProvider.overrideWithValue(platform),
+        storeProvider.overrideWithValue(store),
+        initialConfigProvider.overrideWithValue(config),
+      ],
+      child: const App(),
+    ),
+  );
 }
