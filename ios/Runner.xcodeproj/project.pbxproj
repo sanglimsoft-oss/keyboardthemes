@@ -27,6 +27,8 @@
 		24FEFB58040BC817EC57254A /* hangul.tsv in Resources */ = {isa = PBXBuildFile; fileRef = D3ADBE14FF8D49BBF1A626BA /* hangul.tsv */; };
 		686BEDEEA33BD88AC9C3EAAB /* password.tsv in Resources */ = {isa = PBXBuildFile; fileRef = D17EAFBA8FDEA003764042E1 /* password.tsv */; };
 		265BC4FD28C528304F1AC67C /* Keyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 181ADB50550F067299C476DE /* Keyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		70F2E7C1F153F64DCE64DEAD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 56994470CEF03A03881753DA /* PrivacyInfo.xcprivacy */; };
+		712687028CA552FC7C573BBE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FCE61C59B6BE52EA6523DC61 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -100,6 +102,8 @@
 		2F38ABC17D432E3CC4C3F606 /* Keyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Keyboard.entitlements; sourceTree = "<group>"; };
 		79A64683552F47F211D562F1 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		181ADB50550F067299C476DE /* Keyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Keyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		56994470CEF03A03881753DA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FCE61C59B6BE52EA6523DC61 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -167,6 +171,7 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				56994470CEF03A03881753DA /* PrivacyInfo.xcprivacy */,
 				79A64683552F47F211D562F1,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
@@ -184,6 +189,7 @@
 		64292B1C2B2E13EAD8788FC8 /* Keyboard */ = {
 			isa = PBXGroup;
 			children = (
+				FCE61C59B6BE52EA6523DC61 /* PrivacyInfo.xcprivacy */,
 				F5C01C241B028978EF0A159E /* KeyboardViewController.swift */,
 				84681DC7E2B4AB4FD3A4F8AB /* KeyRowsView.swift */,
 				DE7094AEC2A03757B1C7762F /* Layouts.swift */,
@@ -315,6 +321,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				70F2E7C1F153F64DCE64DEAD /* PrivacyInfo.xcprivacy in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
@@ -326,6 +333,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				712687028CA552FC7C573BBE /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
