@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:keyboardthemes_core/keyboardthemes_core.dart';
+import 'package:sanglimsoft_design/sanglimsoft_design.dart';
 
 import '../../core/tr.dart';
 import '../../data/config_controller.dart';
@@ -12,6 +13,9 @@ class PhrasesTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final phrases = ref.watch(configProvider.select((c) => c.phrases));
     final controller = ref.read(configProvider.notifier);
+    final add = phrases.length >= KeyboardConfig.maxPhrases
+        ? null
+        : () => _edit(context, ref, null);
     return Column(
       children: [
         Padding(
@@ -44,15 +48,15 @@ class PhrasesTab extends ConsumerWidget {
             ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: FilledButton.icon(
-            onPressed: phrases.length >= KeyboardConfig.maxPhrases
-                ? null
-                : () => _edit(context, ref, null),
-            icon: const Icon(Icons.add),
-            label: Text(context.tr('Add phrase', '문구 추가')),
+        ActionDock(
+          action: ActionDot(
+            icon: Icons.add,
+            tooltip: context.tr('Add phrase', '문구 추가'),
+            onPressed: add,
           ),
+          title: context.tr('Add phrase', '문구 추가'),
+          caption: '${phrases.length} / ${KeyboardConfig.maxPhrases}',
+          onTap: add,
         ),
       ],
     );
