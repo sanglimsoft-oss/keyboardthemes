@@ -16,6 +16,17 @@
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		8B58B792AF12338C5163F90E /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C01C241B028978EF0A159E /* KeyboardViewController.swift */; };
+		E60898D677438757E7DCE546 /* KeyRowsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84681DC7E2B4AB4FD3A4F8AB /* KeyRowsView.swift */; };
+		CE27779EDD1C75E8A62D8F63 /* Layouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7094AEC2A03757B1C7762F /* Layouts.swift */; };
+		BBDA06F3A822DAF812EE5292 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91B0C263E7F578CAA54EF22C /* Settings.swift */; };
+		7DBF664F808EC86181B27A8A /* HangulComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1D1AA0A815804F29351AA1 /* HangulComposer.swift */; };
+		83BACD118C58EF76D20780BA /* FieldRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12876A9C5FB8571744E85A6 /* FieldRules.swift */; };
+		9B9ACC9BB618B6BD5D0275CB /* HangulComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1D1AA0A815804F29351AA1 /* HangulComposer.swift */; };
+		A50A541A28E3355F5EDD916C /* FieldRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12876A9C5FB8571744E85A6 /* FieldRules.swift */; };
+		24FEFB58040BC817EC57254A /* hangul.tsv in Resources */ = {isa = PBXBuildFile; fileRef = D3ADBE14FF8D49BBF1A626BA /* hangul.tsv */; };
+		686BEDEEA33BD88AC9C3EAAB /* password.tsv in Resources */ = {isa = PBXBuildFile; fileRef = D17EAFBA8FDEA003764042E1 /* password.tsv */; };
+		265BC4FD28C528304F1AC67C /* Keyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 181ADB50550F067299C476DE /* Keyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -25,6 +36,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
+		};
+		D799BAE6088A90139B415FCC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0E8A3AD980EC179856012B7E;
+			remoteInfo = Keyboard;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -37,6 +55,17 @@
 			files = (
 			);
 			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFFF27C96089B93150F3553B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				265BC4FD28C528304F1AC67C /* Keyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -59,6 +88,18 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F5C01C241B028978EF0A159E /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		84681DC7E2B4AB4FD3A4F8AB /* KeyRowsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyRowsView.swift; sourceTree = "<group>"; };
+		DE7094AEC2A03757B1C7762F /* Layouts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Layouts.swift; sourceTree = "<group>"; };
+		91B0C263E7F578CAA54EF22C /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		1D1D1AA0A815804F29351AA1 /* HangulComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulComposer.swift; sourceTree = "<group>"; };
+		A12876A9C5FB8571744E85A6 /* FieldRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldRules.swift; sourceTree = "<group>"; };
+		D3ADBE14FF8D49BBF1A626BA /* hangul.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; name = hangul.tsv; path = ../../packages/keyboardthemes_core/test_cases/hangul.tsv; sourceTree = "<group>"; };
+		D17EAFBA8FDEA003764042E1 /* password.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; name = password.tsv; path = ../../packages/keyboardthemes_core/test_cases/password.tsv; sourceTree = "<group>"; };
+		FE67728C3452B0F56B1AEA89 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2F38ABC17D432E3CC4C3F606 /* Keyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Keyboard.entitlements; sourceTree = "<group>"; };
+		79A64683552F47F211D562F1 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
+		181ADB50550F067299C476DE /* Keyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Keyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -70,12 +111,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DC3D935577489AAF43A6B8DD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		331C8082294A63A400263BE5 /* RunnerTests */ = {
 			isa = PBXGroup;
 			children = (
+				D3ADBE14FF8D49BBF1A626BA,
+				D17EAFBA8FDEA003764042E1,
 				331C807B294A618700263BE5 /* RunnerTests.swift */,
 			);
 			path = RunnerTests;
@@ -96,6 +146,7 @@
 		97C146E51CF9000F007C117D = {
 			isa = PBXGroup;
 			children = (
+				64292B1C2B2E13EAD8788FC8,
 				9740EEB11CF90186004384FC /* Flutter */,
 				97C146F01CF9000F007C117D /* Runner */,
 				97C146EF1CF9000F007C117D /* Products */,
@@ -106,6 +157,7 @@
 		97C146EF1CF9000F007C117D /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				181ADB50550F067299C476DE,
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
 			);
@@ -115,6 +167,7 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				79A64683552F47F211D562F1,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
@@ -126,6 +179,21 @@
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
 			path = Runner;
+			sourceTree = "<group>";
+		};
+		64292B1C2B2E13EAD8788FC8 /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				F5C01C241B028978EF0A159E /* KeyboardViewController.swift */,
+				84681DC7E2B4AB4FD3A4F8AB /* KeyRowsView.swift */,
+				DE7094AEC2A03757B1C7762F /* Layouts.swift */,
+				91B0C263E7F578CAA54EF22C /* Settings.swift */,
+				1D1D1AA0A815804F29351AA1 /* HangulComposer.swift */,
+				A12876A9C5FB8571744E85A6 /* FieldRules.swift */,
+				FE67728C3452B0F56B1AEA89 /* Info.plist */,
+				2F38ABC17D432E3CC4C3F606 /* Keyboard.entitlements */,
+			);
+			path = Keyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -157,11 +225,13 @@
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
+				CFFF27C96089B93150F3553B /* Embed Foundation Extensions */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E9FAD0C6CD43534327C0AF90,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -170,6 +240,23 @@
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
+		};
+		0E8A3AD980EC179856012B7E /* Keyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 38B62BE4BDDAA5661C7D6B8E /* Build configuration list for PBXNativeTarget "Keyboard" */;
+			buildPhases = (
+				7E0764E0B1BE6BF4DCE99BD3 /* Sources */,
+				DC3D935577489AAF43A6B8DD /* Frameworks */,
+				7029B4CFBDB65AA7D69D397A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Keyboard;
+			productName = Keyboard;
+			productReference = 181ADB50550F067299C476DE /* Keyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -207,6 +294,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				0E8A3AD980EC179856012B7E /* Keyboard */,
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
 			);
@@ -218,6 +306,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				24FEFB58040BC817EC57254A,
+				686BEDEEA33BD88AC9C3EAAB,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -229,6 +319,13 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7029B4CFBDB65AA7D69D397A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,6 +370,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B9ACC9BB618B6BD5D0275CB,
+				A50A541A28E3355F5EDD916C,
 				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -287,6 +386,19 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7E0764E0B1BE6BF4DCE99BD3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B58B792AF12338C5163F90E,
+				E60898D677438757E7DCE546,
+				CE27779EDD1C75E8A62D8F63,
+				BBDA06F3A822DAF812EE5292,
+				7DBF664F808EC86181B27A8A,
+				83BACD118C58EF76D20780BA,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -294,6 +406,11 @@
 			isa = PBXTargetDependency;
 			target = 97C146ED1CF9000F007C117D /* Runner */;
 			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
+		};
+		E9FAD0C6CD43534327C0AF90 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0E8A3AD980EC179856012B7E /* Keyboard */;
+			targetProxy = D799BAE6088A90139B415FCC /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -378,6 +495,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				ENABLE_BITCODE = NO;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -559,6 +677,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				ENABLE_BITCODE = NO;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -581,6 +700,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				ENABLE_BITCODE = NO;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -593,6 +713,78 @@
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
+		};
+		971BB4D9AF578804A7EE61C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.keyboardthemes.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		72541816E81D24C636A688EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.keyboardthemes.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F6F2DA55C2D80D424183A8EC /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.keyboardthemes.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
 		};
 /* End XCBuildConfiguration section */
 
@@ -623,6 +815,16 @@
 				97C147061CF9000F007C117D /* Debug */,
 				97C147071CF9000F007C117D /* Release */,
 				249021D4217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		38B62BE4BDDAA5661C7D6B8E /* Build configuration list for PBXNativeTarget "Keyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				971BB4D9AF578804A7EE61C2 /* Debug */,
+				72541816E81D24C636A688EF /* Release */,
+				F6F2DA55C2D80D424183A8EC /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
