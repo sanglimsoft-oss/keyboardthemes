@@ -6,3 +6,10 @@ enum FieldRules {
     return secure || type == "password" || type == "newpassword"
   }
 }
+
+/// How many characters a sideways drag on the space bar moves the cursor.
+enum CursorStep {
+  static func count(_ distance: Double, step: Double = 10) -> Int {
+    Int(distance / step)
+  }
+}

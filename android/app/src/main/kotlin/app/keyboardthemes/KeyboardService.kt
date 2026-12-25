@@ -1,5 +1,6 @@
 package app.keyboardthemes
 
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.GradientDrawable
 import android.inputmethodservice.InputMethodService
@@ -27,6 +28,10 @@ class KeyboardService : InputMethodService() {
     private var password = false
     private var strip: HorizontalScrollView? = null
     private var keys: KeyboardView? = null
+    // Both files are read again only after the app has written them.
+    private var settingsStamp: Pair<Long, Long>? = null
+    private var photoStamp: Triple<String, Long, Long>? = null
+    private var photo: Bitmap? = null
 
     override fun onCreateInputView(): View {
         val root = LinearLayout(this).apply {
@@ -34,7 +39,7 @@ class KeyboardService : InputMethodService() {
             clipChildren = false
         }
         strip = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
-        keys = KeyboardView(this, ::press).also { it.shift = shift }
+        keys = KeyboardView(this, ::press, ::moveCursor).also { it.shift = shift }
         root.addView(strip)
         root.addView(keys)
         return root
@@ -44,13 +49,13 @@ class KeyboardService : InputMethodService() {
         super.onStartInputView(info, restarting)
         composer.reset()
         shift.reset()
-        settings = Settings.load(filesDir)
+        loadSettings()
         if (korean == null) korean = settings.startKorean
         password = FieldRules.isPassword(info.inputType)
         page = if (FieldRules.isNumeric(info.inputType)) Page.SYMBOLS else Page.LETTERS
         keys?.let {
             it.settings = settings
-            it.photo = settings.photo?.let { name -> decode(File(filesDir, name)) }
+            it.photo = loadPhoto()
             it.preview = settings.keyPreview && !password
             it.enterLabel = enterLabel(info)
         }
@@ -72,6 +77,29 @@ class KeyboardService : InputMethodService() {
         if (composer.composing.isNotEmpty() && (newSelStart != candidatesEnd || newSelEnd != candidatesEnd)) {
             flush()
         }
+    }
+
+    private fun loadSettings() {
+        val file = File(filesDir, Settings.FILE_NAME)
+        val stamp = file.lastModified() to file.length()
+        if (stamp == settingsStamp) return
+        settings = Settings.load(filesDir)
+        settingsStamp = stamp
+    }
+
+    private fun loadPhoto(): Bitmap? {
+        val name = settings.photo ?: run {
+            photoStamp = null
+            photo = null
+            return null
+        }
+        val file = File(filesDir, name)
+        val stamp = Triple(name, file.lastModified(), file.length())
+        if (stamp != photoStamp || photo == null) {
+            photo = decode(file)
+            photoStamp = stamp
+        }
+        return photo
     }
 
     private fun decode(file: File) = if (!file.exists()) null else {
@@ -148,6 +176,18 @@ class KeyboardService : InputMethodService() {
         if (composer.composing.isEmpty()) return
         composer.reset()
         currentInputConnection?.finishComposingText()
+    }
+
+    /** Moves the cursor by [steps] characters, leaving an open syllable as it is. */
+    private fun moveCursor(steps: Int) {
+        val connection = currentInputConnection ?: return
+        flush()
+        repeat(kotlin.math.abs(steps)) {
+            // Stopping at either end keeps the arrow key from leaving the field.
+            val next = if (steps < 0) connection.getTextBeforeCursor(1, 0) else connection.getTextAfterCursor(1, 0)
+            if (next.isNullOrEmpty()) return
+            sendDownUpKeyEvents(if (steps < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT)
+        }
     }
 
     private fun press(key: Key) {

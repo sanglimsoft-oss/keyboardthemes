@@ -14,7 +14,11 @@ import android.view.MotionEvent
 import android.view.View
 
 /** Draws the keys with the chosen theme and reports taps. */
-class KeyboardView(context: Context, private val onKey: (Key) -> Unit) : View(context) {
+class KeyboardView(
+    context: Context,
+    private val onKey: (Key) -> Unit,
+    private val onCursor: (Int) -> Unit,
+) : View(context) {
     var settings = Settings()
     var photo: Bitmap? = null
     var preview = true
@@ -34,6 +38,7 @@ class KeyboardView(context: Context, private val onKey: (Key) -> Unit) : View(co
     private val pressed = linkedMapOf<Int, Key>()
     private val handler = Handler(Looper.getMainLooper())
     private var repeating: Key? = null
+    private val drags = mutableMapOf<Int, CursorDrag>()
     private val repeat = object : Runnable {
         override fun run() {
             val key = repeating ?: return
@@ -158,6 +163,7 @@ class KeyboardView(context: Context, private val onKey: (Key) -> Unit) : View(co
 
     private fun cancelTouches() {
         pressed.clear()
+        drags.clear()
         repeating = null
         handler.removeCallbacks(repeat)
     }
@@ -178,11 +184,12 @@ class KeyboardView(context: Context, private val onKey: (Key) -> Unit) : View(co
                     val key = pressed[other] ?: continue
                     if (key.type != KeyType.DELETE) {
                         pressed.remove(other)
-                        onKey(key)
+                        if (drags.remove(other)?.moved != true) onKey(key)
                     }
                 }
                 val key = keyAt(event.getX(i), event.getY(i)) ?: return true
                 pressed[id] = key
+                if (key.type == KeyType.SPACE) drags[id] = CursorDrag(event.getX(i), dp(CursorDrag.STEP_DP))
                 if (key.type == KeyType.DELETE) {
                     onKey(key)
                     repeating = key
@@ -192,11 +199,20 @@ class KeyboardView(context: Context, private val onKey: (Key) -> Unit) : View(co
             MotionEvent.ACTION_MOVE -> for (p in 0 until event.pointerCount) {
                 val pointer = event.getPointerId(p)
                 val old = pressed[pointer] ?: continue
+                drags[pointer]?.let { drag ->
+                    val steps = drag.moveTo(event.getX(p))
+                    if (steps != 0) onCursor(steps)
+                }
                 val now = keyAt(event.getX(p), event.getY(p)) ?: continue
                 if (old.type == KeyType.TEXT && now.type == KeyType.TEXT) pressed[pointer] = now
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
                 val key = pressed.remove(id)
+                // A space bar that moved the cursor types nothing.
+                if (drags.remove(id)?.moved == true) {
+                    invalidate()
+                    return true
+                }
                 if (key?.type == KeyType.DELETE) {
                     repeating = null
                     handler.removeCallbacks(repeat)

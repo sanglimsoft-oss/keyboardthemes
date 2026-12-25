@@ -27,6 +27,12 @@ final class RunnerTests: XCTestCase {
     }
   }
 
+  func testCursorStep() {
+    XCTAssertEqual(CursorStep.count(9), 0)
+    XCTAssertEqual(CursorStep.count(25), 2)
+    XCTAssertEqual(CursorStep.count(-31), -3)
+  }
+
   func testPassword() throws {
     for row in try cases("password") where row[1] == "ios" {
       let result = FieldRules.isPassword(secure: row[3] == "true", contentType: row[2] == "-" ? "" : row[2])

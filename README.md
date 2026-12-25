@@ -14,6 +14,7 @@ sent anywhere.
   numbers and symbols, emoji (system font).
 - Shift and Caps Lock (double tap), hold to delete, language key, Enter key
   labelled by the kind of field.
+- Slide along the space bar to move the cursor.
 - Optional number row and key preview.
 - 34 built-in themes. Make your own: colors, key shape, corner size, spacing,
   shadow, keyboard height, letter size, key opacity, background photo.

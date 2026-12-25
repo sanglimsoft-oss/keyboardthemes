@@ -10,6 +10,7 @@ final class KeyboardViewController: UIInputViewController {
   private var korean: Bool?
   private var password = false
   private var deleteTimer: Timer?
+  private var cursorSteps = 0
 
   private let background = UIImageView()
   private let strip = UIScrollView()
@@ -168,7 +169,24 @@ final class KeyboardViewController: UIInputViewController {
         button.addTarget(self, action: #selector(stopDeleting), for: [.touchUpInside, .touchUpOutside, .touchCancel])
       default:
         button.addTarget(self, action: #selector(tapped(_:)), for: .touchUpInside)
+        if button.key.type == .space {
+          // Once the drag is recognized the touch is cancelled, so no space is typed.
+          button.addGestureRecognizer(UIPanGestureRecognizer(target: self, action: #selector(dragCursor(_:))))
+        }
       }
+    }
+  }
+
+  @objc private func dragCursor(_ pan: UIPanGestureRecognizer) {
+    if pan.state == .began {
+      composer.reset()
+      cursorSteps = 0
+    }
+    guard pan.state == .began || pan.state == .changed else { return }
+    let total = CursorStep.count(Double(pan.translation(in: view).x))
+    if total != cursorSteps {
+      textDocumentProxy.adjustTextPosition(byCharacterOffset: total - cursorSteps)
+      cursorSteps = total
     }
   }
 
