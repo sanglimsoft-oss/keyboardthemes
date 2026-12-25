@@ -125,13 +125,30 @@ class KeyboardPreview extends StatelessWidget {
         scale: theme.fontScale,
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text(
+          child: _face(
+            context,
             label,
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(color: Color(enter ? theme.accentText : theme.text)),
+            Color(enter ? theme.accentText : theme.text),
           ),
         ),
       ),
     );
+  }
+
+  // Icons, because not every font has the shift, delete and enter symbols.
+  Widget _face(BuildContext context, String label, Color color) {
+    final icon = switch (label) {
+      '⇧' => Icons.arrow_upward,
+      '⌫' => Icons.backspace_outlined,
+      '⏎' => Icons.keyboard_return,
+      _ => null,
+    };
+    return icon != null
+        ? Icon(icon, size: 18, color: color)
+        : Text(
+            label,
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(color: color),
+          );
   }
 }
