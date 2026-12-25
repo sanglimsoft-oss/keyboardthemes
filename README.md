@@ -1,8 +1,12 @@
-# SanglimSoft: Keyboard Themes
+# Keyboard Themes
 
 A themeable English and Korean keyboard for Android and iOS. Every theme is
 free, there is no account and no ads, and what you type is not saved, logged or
 sent anywhere.
+
+| Themes | Editor | Set up |
+|---|---|---|
+| <img src="docs/themes.png" width="240" alt="Themes with a keyboard preview"> | <img src="docs/editor.png" width="240" alt="Theme editor"> | <img src="docs/setup.png" width="240" alt="Steps to turn the keyboard on"> |
 
 ## Features
 
