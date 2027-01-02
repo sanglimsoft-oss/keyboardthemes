@@ -25,6 +25,10 @@ sent anywhere.
 
 - The keyboards have no code that saves, logs or transmits typed text. Only the
   syllable being composed is held, in memory.
+- The keyboards look at the text field in two cases only, and keep none of it.
+  While you slide along the space bar, Android checks whether there is a
+  character next to the cursor, to stop at either end. While a Hangul syllable
+  is open, iOS checks that the text before the cursor still ends with it.
 - No autocomplete, no learning.
 - The Android release manifest has no `INTERNET` permission (the debug and
   profile manifests have it for Flutter tooling). The iOS extension does not

@@ -3,8 +3,21 @@ import 'dart:io';
 import 'package:test/test.dart';
 
 /// Guards the promise that typed text is never saved, logged or sent: the
-/// keyboard sources may not contain any way to do so.
+/// keyboard sources may not contain any way to do so. Reading the field is also
+/// banned, apart from the exact expressions in [allowed].
 void main() {
+  // Each may appear once. Android only checks whether a character is there, so
+  // the cursor stops at either end; iOS only checks that the open syllable is
+  // still before the cursor, so another character is not deleted.
+  const allowed = {
+    'KeyboardService.kt': [
+      'connection.getTextBeforeCursor(1, 0)',
+      'connection.getTextAfterCursor(1, 0)',
+    ],
+    'KeyboardViewController.swift': [
+      '(textDocumentProxy.documentContextBeforeInput ?? "").hasSuffix(open)',
+    ],
+  };
   const banned = {
     '../../android/app/src/main/kotlin': [
       'Log.',
@@ -35,6 +48,8 @@ void main() {
       'URLSession',
       'import Network',
       'UIPasteboard',
+      'documentContext',
+      'selectedText',
     ],
   };
 
@@ -47,7 +62,10 @@ void main() {
           .toList();
       expect(files, isNotEmpty);
       for (final file in files) {
-        final source = file.readAsStringSync();
+        var source = file.readAsStringSync();
+        for (final use in allowed[file.uri.pathSegments.last] ?? <String>[]) {
+          source = source.replaceFirst(use, '');
+        }
         for (final word in words) {
           expect(source.contains(word), isFalse, reason: '${file.path}: $word');
         }
